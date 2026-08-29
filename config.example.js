@@ -4,6 +4,7 @@
 //   - data.records:read
 //   - data.records:write
 //   - data.records:delete
+//   - schema.bases:read  (opcional, para inspeção da estrutura)
 //
 // O PAT também precisa ter acesso à base NexusB2B.
 

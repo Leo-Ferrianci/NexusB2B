@@ -55,7 +55,7 @@ sequenceDiagram
 3. **Enriquecimento** — busca paralela no ViaCEP e BrasilAPI
 4. **Persistência** — POST na tabela `clientes` com status `enriquecido`
 5. **Listagem** — GET na tabela `clientes` exibe os registros
-6. **RBAC** — admins podem excluir clientes e gerenciar usuários
+6. **RBAC** — admins acessam *Gerenciar Usuários* pelo menu lateral e podem excluir clientes
 
 ---
 
@@ -109,6 +109,7 @@ sequenceDiagram
 | `cidade` | ViaCEP (`localidade`) |
 | `uf` | ViaCEP |
 | `status` | Fixo: `enriquecido` |
+| `criado_em` | Campo auxiliar no Airtable (data de criação; preenchido manualmente ou via automação) |
 
 ---
 
@@ -120,15 +121,21 @@ sequenceDiagram
 - **Auto-refresh:** após cadastro de cliente, a tabela é recarregada automaticamente
 - **Validação em tempo real:** botão "Buscar e Cadastrar" só habilita com CNPJ e CEP válidos
 
-### Airtable (nativa)
+### Airtable + Make.com
 
-Configure no painel do Airtable em **Automations**:
+A automação de notificação foi implementada no **[Make.com](https://www.make.com/)** (cenário *Integration Airtable, Gmail*):
 
-1. **Trigger:** When record is created → tabela `clientes`
-2. **Condition:** `status` is `enriquecido`
-3. **Action:** Send an email (notificar equipe sobre novo cadastro)
+1. **Trigger:** Airtable — *Watch Records* na tabela `clientes` (verificação a cada 15 minutos)
+2. **Action:** Gmail — *Send an email* ao detectar novo registro
+3. **Resultado:** e-mail automático enviado quando um cliente é cadastrado com status `enriquecido`
 
-> Adicione um print da automação em `docs/screenshots/automacao-airtable.png`
+![Automação Make.com](docs/screenshots/automacao-make.png)
+
+### Configuração do PAT (Airtable)
+
+O Personal Access Token precisa dos escopos `data.records:read`, `data.records:write`, `data.records:delete` e acesso à base **NexusB2B**:
+
+![Configuração do token Airtable](docs/screenshots/airtable-token.png)
 
 ---
 
@@ -162,21 +169,27 @@ Configure no painel do Airtable em **Automations**:
 
 ### Usuário admin de teste
 
-Certifique-se de que seu usuário no Airtable tenha `role` = `admin` para acessar o painel de gerenciamento.
+Certifique-se de que seu usuário no Airtable tenha `role` = `admin` para ver o item **Gerenciar Usuários** no menu lateral.
 
 ---
 
 ## Prints da Aplicação
 
-| Tela | Arquivo |
-|------|---------|
-| Login | `docs/screenshots/login.png` |
-| Dashboard | `docs/screenshots/dashboard.png` |
-| Tabela de clientes | `docs/screenshots/clientes-tabela.png` |
-| Painel admin | `docs/screenshots/admin-panel.png` |
-| Automação Airtable | `docs/screenshots/automacao-airtable.png` |
+### Login
 
-> Adicione os screenshots reais na pasta `docs/screenshots/` após testar a aplicação.
+![Tela de login](docs/screenshots/login.png)
+
+### Dashboard — Cadastro de Clientes
+
+![Dashboard com tabela de clientes e menu lateral RBAC](docs/screenshots/dashboard.png)
+
+### Painel Administrativo — Gerenciar Usuários
+
+![Painel admin com CRUD de usuários](docs/screenshots/admin-panel.png)
+
+### Base de Dados no Airtable
+
+![Tabela clientes no Airtable](docs/screenshots/airtable-base.png)
 
 ---
 
