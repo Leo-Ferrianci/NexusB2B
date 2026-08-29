@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexusB2B — Central de Cadastro Corporativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Login -->
+    <section id="login-section" class="login-section">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-icon" aria-hidden="true">N</div>
+          <h1>NexusB2B</h1>
+          <p>Central inteligente de cadastro corporativo</p>
+        </div>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">E-mail</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              placeholder="seu@email.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="login-senha">Senha</label>
+            <input
+              type="password"
+              id="login-senha"
+              name="senha"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <p id="login-error" class="form-message form-message--error hidden" role="alert" aria-live="polite"></p>
+
+          <button type="submit" id="login-submit" class="btn btn--primary btn--full">
+            <span class="btn-text">Entrar</span>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard-section" class="dashboard hidden">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon brand-icon--sm" aria-hidden="true">N</div>
+          <span>NexusB2B</span>
+        </div>
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-nav__item sidebar-nav__item--active" id="nav-clientes-btn">
+            Cadastro de Clientes
+          </button>
+          <button type="button" id="admin-nav-btn" class="sidebar-nav__item hidden">
+            Gerenciar Usuários
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <p class="sidebar-user" id="sidebar-user-name">—</p>
+          <button type="button" id="logout-btn" class="btn btn--ghost btn--sm">Sair</button>
+        </div>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h2>Cadastro de Clientes</h2>
+            <p>Consulte CNPJ e CEP para enriquecer e salvar novos clientes.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <h3 class="card-title">Novo cadastro</h3>
+          <form id="cadastro-form" class="cadastro-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-cnpj">CNPJ</label>
+                <input
+                  type="text"
+                  id="input-cnpj"
+                  name="cnpj"
+                  placeholder="00.000.000/0000-00"
+                  maxlength="18"
+                />
+              </div>
+              <div class="form-group">
+                <label for="input-cep">CEP</label>
+                <input
+                  type="text"
+                  id="input-cep"
+                  name="cep"
+                  placeholder="00000-000"
+                  maxlength="9"
+                />
+              </div>
+            </div>
+
+            <div id="cep-preview" class="cep-preview hidden" aria-live="polite"></div>
+
+            <p id="cadastro-message" class="form-message hidden" role="alert" aria-live="polite"></p>
+
+            <div class="form-actions">
+              <button type="submit" id="cadastro-submit" class="btn btn--primary">
+                <span class="btn-text">Buscar e Cadastrar</span>
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Clientes cadastrados</h3>
+            <button type="button" id="refresh-btn" class="btn btn--secondary btn--sm">
+              Atualizar
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table id="clientes-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>CNPJ</th>
+                  <th>Razão Social</th>
+                  <th>Nome Fantasia</th>
+                  <th>CEP</th>
+                  <th>Cidade</th>
+                  <th>UF</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="clientes-tbody">
+                <tr>
+                  <td colspan="8" class="table-empty">Nenhum cliente cadastrado ainda.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Admin -->
+    <section id="admin-section" class="dashboard hidden">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon brand-icon--sm" aria-hidden="true">N</div>
+          <span>NexusB2B</span>
+        </div>
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-nav__item" id="admin-nav-clientes-btn">
+            Cadastro de Clientes
+          </button>
+          <button type="button" class="sidebar-nav__item sidebar-nav__item--active" disabled>
+            Gerenciar Usuários
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <p class="sidebar-user" id="admin-sidebar-user-name">—</p>
+          <button type="button" id="admin-logout-btn" class="btn btn--ghost btn--sm">Sair</button>
+        </div>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h2>Gerenciar Usuários</h2>
+            <p>Cadastre e gerencie os usuários com acesso ao sistema.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <h3 class="card-title">Novo usuário</h3>
+          <form id="admin-user-form" class="admin-user-form" novalidate>
+            <div class="form-row form-row--3">
+              <div class="form-group">
+                <label for="admin-email">E-mail</label>
+                <input type="email" id="admin-email" name="email" placeholder="usuario@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="admin-senha">Senha</label>
+                <input type="password" id="admin-senha" name="senha" placeholder="••••••••" required />
+              </div>
+              <div class="form-group">
+                <label for="admin-nome">Nome</label>
+                <input type="text" id="admin-nome" name="nome" placeholder="Nome completo" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="admin-status">Status</label>
+                <select id="admin-status" name="status" required>
+                  <option value="ativo">ativo</option>
+                  <option value="inativo">inativo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="admin-role">Role</label>
+                <select id="admin-role" name="role" required>
+                  <option value="user">user</option>
+                  <option value="admin">admin</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="admin-message" class="form-message hidden" role="alert" aria-live="polite"></p>
+
+            <div class="form-actions">
+              <button type="submit" id="admin-submit-btn" class="btn btn--primary">
+                <span class="btn-text">Cadastrar Usuário</span>
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Usuários cadastrados</h3>
+            <button type="button" id="admin-refresh-btn" class="btn btn--secondary btn--sm">
+              Atualizar
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table id="admin-users-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>E-mail</th>
+                  <th>Nome</th>
+                  <th>Status</th>
+                  <th>Role</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody">
+                <tr>
+                  <td colspan="5" class="table-empty">Nenhum usuário cadastrado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <script type="module" src="config.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

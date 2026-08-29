@@ -1,0 +1,11 @@
+# Chaves e contexto local
+config.js
+prompt.md
+
+# SO e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
