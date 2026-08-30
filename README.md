@@ -63,7 +63,8 @@ sequenceDiagram
 
 ### Autenticação
 
-- Login real via `GET` na tabela `usuarios` do Airtable com `filterByFormula` (email + senha + status `ativo`)
+- Login real via `GET` na tabela `usuarios` do Airtable com `filterByFormula` (email + hash da senha + status `ativo`)
+- Senhas armazenadas como hash **SHA-256** (Web Crypto API), nunca em texto plano
 - Sessão mantida em `sessionStorage` com: `email`, `nome`, `role`, `recordId`
 - PAT (Personal Access Token) armazenado em `config.js`, ignorado pelo Git
 
@@ -91,7 +92,7 @@ sequenceDiagram
 | Coluna | Tipo | Descrição |
 |--------|------|-----------|
 | `email` | Texto | E-mail de login |
-| `senha` | Texto | Senha (texto plano — ver LGPD) |
+| `senha` | Texto | Hash SHA-256 em hexadecimal (64 caracteres) |
 | `nome` | Texto | Nome exibido no sistema |
 | `status` | Single select | `ativo` ou `inativo` |
 | `role` | Single select | `admin` ou `user` |
@@ -143,7 +144,7 @@ O Personal Access Token precisa dos escopos `data.records:read`, `data.records:w
 
 - **Dados consultados:** CNPJ e CEP são informações públicas/disponíveis em bases governamentais
 - **Minimização:** apenas campos necessários são armazenados
-- **Senhas em texto plano:** limitação do escopo acadêmico — em produção, usar hash (bcrypt) e autenticação server-side
+- **Hashing de senhas:** SHA-256 via Web Crypto API — hashing unidirecional, sem salt (limitação do escopo acadêmico; em produção, usar bcrypt/argon2 com salt e backend)
 - **PAT no front-end:** expõe o token a quem inspeciona o código — aceitável para demonstração, não para produção
 - **RBAC client-side:** pode ser contornado via DevTools — documentado como limitação conhecida
 - **Exclusão:** admins podem remover registros; recomenda-se política de retenção documentada

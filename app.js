@@ -126,6 +126,16 @@ async function airtableDelete(table, recordId) {
   return response.json();
 }
 
+// ===== Segurança =====
+
+async function hashPassword(password) {
+  const data = new TextEncoder().encode(password);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 // ===== Sessão =====
 
 function getSession() {
@@ -490,7 +500,8 @@ async function handleCreateUsuario(event) {
   setButtonLoading(adminSubmitBtn, true);
 
   try {
-    await airtablePost("usuarios", { email, senha, nome, status, role });
+    const senhaHash = await hashPassword(senha);
+    await airtablePost("usuarios", { email, senha: senhaHash, nome, status, role });
     showAdminMessage("Usuário cadastrado com sucesso!", "success");
     adminUserForm.reset();
     await loadUsuarios();
@@ -545,7 +556,8 @@ async function handleLogin(event) {
   setButtonLoading(loginSubmit, true);
 
   try {
-    const formula = `AND({email}='${escapeFormulaValue(email)}', {senha}='${escapeFormulaValue(senha)}', {status}='ativo')`;
+    const senhaHash = await hashPassword(senha);
+    const formula = `AND({email}='${escapeFormulaValue(email)}', {senha}='${escapeFormulaValue(senhaHash)}', {status}='ativo')`;
     const data = await airtableGet("usuarios", formula);
 
     if (data.records.length === 0) {
