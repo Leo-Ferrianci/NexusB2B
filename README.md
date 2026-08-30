@@ -18,7 +18,8 @@ O **NexusB2B** resolve esse problema oferecendo uma central única onde o usuár
 |-----|-----------|---------------|
 | **Airtable** | Autenticação, persistência de clientes e usuários | Banco no-code com API REST simples, ideal para projetos acadêmicos sem infraestrutura de servidor |
 | **ViaCEP** | Consulta de endereço por CEP | Gratuita, amplamente usada, sem necessidade de token |
-| **BrasilAPI** | Consulta de dados de CNPJ | Gratuita, retorna razão social e nome fantasia sem autenticação |
+| **BrasilAPI** | Consulta de dados de CNPJ (primária) | Gratuita, retorna razão social e nome fantasia sem autenticação |
+| **CNPJ.ws / ReceitaWS** | Fallback de CNPJ | Usadas automaticamente se a BrasilAPI falhar (ex.: CORS ou indisponibilidade) |
 
 ---
 

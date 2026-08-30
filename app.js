@@ -361,12 +361,46 @@ async function fetchViaCEP(cep) {
   };
 }
 
-async function fetchCNPJ(cnpj) {
+async function fetchCNPJBrasilAPI(cnpj) {
   const data = await fetchWithTimeout(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`);
   return {
     razao_social: data.razao_social || "",
     nome_fantasia: data.nome_fantasia || data.razao_social || "",
   };
+}
+
+async function fetchCNPJCnpjWs(cnpj) {
+  const data = await fetchWithTimeout(`https://publica.cnpj.ws/cnpj/${cnpj}`);
+  return {
+    razao_social: data.razao_social || "",
+    nome_fantasia: data.estabelecimento?.nome_fantasia || data.razao_social || "",
+  };
+}
+
+async function fetchCNPJReceitaWS(cnpj) {
+  const target = encodeURIComponent(`https://www.receitaws.com.br/v1/cnpj/${cnpj}`);
+  const data = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${target}`);
+  if (data.status === "ERROR") {
+    throw new Error(data.message || "CNPJ não encontrado.");
+  }
+  return {
+    razao_social: data.nome || "",
+    nome_fantasia: data.fantasia || data.nome || "",
+  };
+}
+
+async function fetchCNPJ(cnpj) {
+  const providers = [fetchCNPJBrasilAPI, fetchCNPJCnpjWs, fetchCNPJReceitaWS];
+
+  for (const provider of providers) {
+    try {
+      return await provider(cnpj);
+    } catch {
+      /* tenta próxima API */
+    }
+  }
+
+  throw new Error("Não foi possível consultar o CNPJ. Tente novamente em alguns instantes.");
 }
 
 function renderCepPreview(endereco) {
