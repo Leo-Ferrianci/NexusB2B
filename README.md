@@ -238,11 +238,13 @@ Use as credenciais de um usuário com `status` = `ativo` na tabela `usuarios` do
 
 ## Principais Desafios Encontrados
 
-1. **Limite de API do Airtable (429):** plano gratuito possui cota mensal de requisições — mensagens de erro específicas foram adicionadas
-2. **CORS:** ViaCEP, BrasilAPI e Airtable permitem requisições diretas do browser
-3. **BrasilAPI instável:** implementado timeout de 10 segundos com mensagem amigável
-4. **RBAC no front-end:** controle de acesso visual sem backend — documentado como limitação
-5. **Confusão Base ID:** caractere final (`l` vs `I`) — sempre copiar da URL do Airtable
+1. **Orquestração Assíncrona (Paralelismo):** sincronizar os tempos de resposta de duas APIs externas diferentes (ViaCEP e BrasilAPI) para garantir que o sistema monte um pacote de dados unificado antes de enviá-lo ao banco de dados.
+
+2. **Segurança e Criptografia no Front-end:** implementar o controle de acesso (RBAC) e o hashing de senhas (SHA-256) rodando 100% no navegador do usuário, contornando a ausência de um back-end dedicado sem comprometer a regra de negócio.
+
+3. **Resiliência e Tratamento de Exceções:** lidar com possíveis instabilidades (como limites de requisições — erro 429 — ou indisponibilidade temporária das APIs públicas), criando alertas visuais amigáveis (timeouts) para que a interface não congele caso uma das fontes falhe.
+
+4. **Isolamento de Credenciais:** proteger a chave de acesso (Personal Access Token) do Airtable utilizando o padrão de arquitetura de variáveis de ambiente separadas (via arquivo `config.js` ignorado no repositório).
 
 ---
 
