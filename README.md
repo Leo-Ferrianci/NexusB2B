@@ -155,22 +155,64 @@ O Personal Access Token precisa dos escopos `data.records:read`, `data.records:w
 
 ### Pré-requisitos
 
-- Navegador moderno (Chrome, Firefox, Edge)
-- [VS Code](https://code.visualstudio.com/) com extensão **Live Server**
-- Conta no [Airtable](https://airtable.com) com base configurada
-- Personal Access Token com os escopos listados acima
+- Navegador moderno (Chrome, Firefox ou Edge)
+- [VS Code](https://code.visualstudio.com/) com a extensão [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
 
-### Passos
+### 1. Baixar o projeto
 
-1. Clone ou baixe o repositório
-2. Copie `config.example.js` para `config.js`
-3. Preencha `AIRTABLE_PAT` e `AIRTABLE_BASE_ID` no `config.js`
-4. Abra `index.html` com **Live Server** (não abra direto pelo arquivo)
-5. Faça login com um usuário `ativo` no Airtable
+**Opção A — Git (recomendado):**
 
-### Usuário admin de teste
+```bash
+git clone https://github.com/Leo-Ferrianci/NexusB2B.git
+cd NexusB2B
+```
 
-Certifique-se de que seu usuário no Airtable tenha `role` = `admin` para ver o item **Gerenciar Usuários** no menu lateral.
+**Opção B — Download manual:**
+
+1. Acesse [github.com/Leo-Ferrianci/NexusB2B](https://github.com/Leo-Ferrianci/NexusB2B)
+2. Clique em **Code** → **Download ZIP**
+3. Extraia a pasta e abra no VS Code
+
+### 2. Configuração (`config.js`)
+
+> O arquivo `config.js` **já estará incluído na entrega do projeto** com as credenciais do Airtable preenchidas, pronto para uso.
+
+Se estiver clonando pelo GitHub, copie o template e preencha suas chaves:
+
+```bash
+# Windows (PowerShell ou CMD)
+copy config.example.js config.js
+
+# Linux / macOS
+cp config.example.js config.js
+```
+
+Edite o `config.js`:
+
+```js
+export const CONFIG = {
+  AIRTABLE_PAT: "seu_token_aqui",
+  AIRTABLE_BASE_ID: "seu_base_id_aqui",
+};
+```
+
+### 3. Rodar a aplicação
+
+1. Abra a pasta do projeto no VS Code
+2. Clique com o botão direito em `index.html`
+3. Selecione **Open with Live Server**
+4. O navegador abrirá em `http://127.0.0.1:5500` (ou porta similar)
+
+> **Importante:** não abra o `index.html` direto pelo explorador de arquivos (`file://`). O projeto usa módulos JavaScript e precisa de um servidor local.
+
+### 4. Fazer login
+
+Use as credenciais de um usuário com `status` = `ativo` na tabela `usuarios` do Airtable.
+
+| Campo | Exemplo |
+|-------|---------|
+| E-mail | `usuario@email.com` |
+| Senha | *(vai estar na entrega do projeto)* |
 
 ---
 
